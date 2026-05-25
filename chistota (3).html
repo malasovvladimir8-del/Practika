@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чистота — Профессиональный клининг</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1E9BFF;--blue2:#0A84E8;--blue3:#e8f4ff;
+  --orange:#FF6B35;
+  --bg:#ffffff;--bg2:#f5f8fb;--bg3:#eef4fa;
+  --text:#1a2332;--text2:#4a5568;--text3:#8fa3b8;
+  --border:#dde8f0;--radius:16px;
+  --shadow:0 4px 24px rgba(30,80,140,.09);
+  --shadow2:0 2px 10px rgba(30,80,140,.07);
+}
+body{background:var(--bg);font-family:'Manrope',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── NAV ─────────────────────────────────── */
+.nav{background:#fff;border-bottom:1px solid var(--border);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:var(--shadow2)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.logo-icon{width:36px;height:36px}
+.logo-text{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:800;color:var(--blue2);letter-spacing:-.5px}
+.nav-links{display:flex;gap:4px}
+.nav-link{padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--text2);background:transparent;border:none;font-family:'Manrope',sans-serif;transition:all .15s}
+.nav-link:hover,.nav-link.active{color:var(--blue2);background:var(--blue3)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.cabinet-btn{padding:8px 20px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--blue2);background:transparent;color:var(--blue2);font-family:'Manrope',sans-serif;display:flex;align-items:center;gap:7px;transition:all .18s}
+.cabinet-btn:hover{background:var(--blue2);color:#fff}
+.cabinet-btn svg{flex-shrink:0}
+/* hamburger */
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;cursor:pointer;padding:7px 6px}
+.hamburger span{display:block;height:2px;background:var(--text2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-nav-panel{display:none;position:fixed;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:12px 20px;z-index:199;box-shadow:0 8px 24px rgba(0,0,0,.08);flex-direction:column;gap:4px}
+.mob-nav-panel.open{display:flex}
+.mob-nav-link{padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text2);background:transparent;border:none;font-family:'Manrope',sans-serif;text-align:left;transition:all .15s}
+.mob-nav-link:hover{color:var(--blue2);background:var(--blue3)}
+.mob-cabinet-btn{margin-top:6px;padding:12px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:none;background:var(--blue2);color:#fff;font-family:'Manrope',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+
+/* ── PAGES ───────────────────────────────── */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO ────────────────────────────────── */
+.hero{background:linear-gradient(135deg,#e8f5ff 0%,#f0f8ff 40%,#e0f0fa 100%);padding:72px 40px 56px;position:relative;overflow:hidden}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(30,155,255,.1);border:1px solid rgba(30,155,255,.2);border-radius:30px;padding:5px 14px;font-size:11.5px;font-weight:700;color:var(--blue2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:20px}
+.hero-title{font-family:'Unbounded',sans-serif;font-size:38px;font-weight:800;line-height:1.15;color:var(--text);margin-bottom:16px}
+.hero-title span{color:var(--blue2)}
+.hero-sub{font-size:16px;color:var(--text2);line-height:1.7;margin-bottom:32px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{padding:13px 28px;border-radius:14px;font-size:14.5px;font-weight:700;cursor:pointer;border:none;background:var(--orange);color:#fff;font-family:'Manrope',sans-serif;display:flex;align-items:center;gap:8px;transition:all .18s;box-shadow:0 4px 20px rgba(255,107,53,.3)}
+.btn-primary:hover{background:#e85d2a;transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,107,53,.4)}
+.btn-secondary{padding:13px 24px;border-radius:14px;font-size:14.5px;font-weight:700;cursor:pointer;border:2px solid var(--border);background:#fff;color:var(--text);font-family:'Manrope',sans-serif;transition:all .18s}
+.btn-secondary:hover{border-color:var(--blue2);color:var(--blue2)}
+.hero-img-wrap{position:relative}
+.hero-img{width:100%;height:360px;object-fit:cover;border-radius:24px;box-shadow:0 12px 48px rgba(30,100,200,.15)}
+.hero-badge{position:absolute;bottom:20px;left:-20px;background:#fff;border-radius:16px;padding:12px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.badge-icon{width:40px;height:40px;border-radius:12px;background:var(--blue2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.badge-sub{font-size:11px;color:var(--text3);font-weight:500;margin-top:2px}
+.hero-stat-badge{position:absolute;top:20px;right:-16px;background:linear-gradient(135deg,var(--blue2),#1a6dcf);border-radius:16px;padding:14px 18px;box-shadow:0 8px 24px rgba(30,100,200,.3);color:#fff;font-size:11px;font-weight:600;text-align:center}
+.stat-big{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:800}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;height:40px;background:#fff;clip-path:ellipse(55% 100% at 50% 100%)}
+
+/* ── SECTION ─────────────────────────────── */
+.section{padding:64px 40px;max-width:1100px;margin:0 auto}
+.sec-eyebrow{font-size:11px;font-weight:700;color:var(--blue2);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.25}
+.sec-sub{font-size:15px;color:var(--text2);line-height:1.65;max-width:540px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:16px}
+
+/* ── SERVICE CARDS ───────────────────────── */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow2);transition:all .2s;cursor:default}
+.svc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(30,155,255,.25)}
+.svc-img{height:180px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}
+.svc-img.g1{background:linear-gradient(135deg,#e0f3ff,#c8e8ff)}
+.svc-img.g2{background:linear-gradient(135deg,#ffeee8,#ffd5c5)}
+.svc-img.g3{background:linear-gradient(135deg,#e8ffe8,#c5f0c5)}
+.svc-body{padding:20px}
+.svc-name{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
+.svc-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px}
+.svc-price{display:inline-flex;align-items:center;gap:6px;background:var(--blue3);border-radius:10px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--blue2)}
+.svc-price-from{font-size:10px;font-weight:500;color:var(--text3)}
+
+/* ── BUSINESS BANNER ─────────────────────── */
+.biz-banner{background:linear-gradient(135deg,#0a1628,#0d2040);border-radius:24px;padding:52px 48px;display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:center;position:relative;overflow:hidden}
+.biz-banner::before{content:'';position:absolute;top:-60px;right:-40px;width:300px;height:300px;border-radius:50%;background:rgba(30,155,255,.1);pointer-events:none}
+.biz-eyebrow{color:rgba(255,255,255,.5);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.biz-title{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:14px}
+.biz-title span{color:var(--blue)}
+.biz-sub{font-size:14.5px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:28px}
+.btn-white{padding:12px 26px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:none;background:#fff;color:var(--blue2);font-family:'Manrope',sans-serif;transition:all .18s;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.btn-white:hover{background:var(--blue3);transform:translateY(-1px)}
+.btn-outline-white{padding:12px 22px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-family:'Manrope',sans-serif;transition:all .18s}
+.btn-outline-white:hover{border-color:rgba(255,255,255,.6)}
+.biz-img-wrap{display:flex;align-items:center;justify-content:center}
+.biz-img{width:100%;height:240px;object-fit:cover;border-radius:16px;opacity:.85}
+
+/* ── PROCESS ─────────────────────────────── */
+.process-bg{background:var(--bg2);padding:64px 40px}
+.process-inner{max-width:1100px;margin:0 auto}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.step-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow2);position:relative}
+.step-num{font-family:'Unbounded',sans-serif;font-size:44px;font-weight:800;color:var(--blue3);position:absolute;top:16px;right:20px;line-height:1}
+.step-icon{width:52px;height:52px;background:var(--blue3);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;border:2px solid rgba(30,155,255,.2)}
+.step-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--text2);line-height:1.65}
+
+/* ── TRUST ───────────────────────────────── */
+.trust-strip{background:var(--blue2);padding:20px 40px}
+.trust-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust-item{display:flex;align-items:center;gap:10px;color:#fff}
+.trust-icon{font-size:22px;flex-shrink:0}
+.trust-title{font-size:13px;font-weight:700}
+.trust-sub{font-size:11px;opacity:.7;margin-top:1px}
+
+/* ── REVIEWS ─────────────────────────────── */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow2)}
+.rev-stars{color:#FFB800;font-size:13px;letter-spacing:2px;margin-bottom:12px}
+.rev-text{font-size:13.5px;color:var(--text2);line-height:1.7;margin-bottom:18px}
+.rev-author{display:flex;align-items:center;gap:10px}
+.rev-av{width:38px;height:38px;border-radius:50%;background:var(--blue3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--blue2);flex-shrink:0;border:2px solid rgba(30,155,255,.2)}
+.rev-name{font-size:13px;font-weight:700;color:var(--text)}
+.rev-role{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ── CTA FORM ────────────────────────────── */
+.cta-section{background:linear-gradient(135deg,#e8f5ff,#d8ecfa);padding:64px 40px}
+.cta-inner{max-width:600px;margin:0 auto;text-align:center}
+.cta-title{font-family:'Unbounded',sans-serif;font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px;line-height:1.2}
+.cta-sub{font-size:15px;color:var(--text2);margin-bottom:32px;line-height:1.6}
+.cta-form{background:#fff;border-radius:20px;padding:32px;box-shadow:var(--shadow);text-align:left}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.form-label{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase}
+.form-input{padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Manrope',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .15s;background:#fff}
+.form-input:focus{border-color:var(--blue2)}
+.form-input::placeholder{color:var(--text3)}
+.form-submit{width:100%;padding:14px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;border:none;background:var(--orange);color:#fff;font-family:'Manrope',sans-serif;margin-top:4px;transition:all .18s;box-shadow:0 4px 16px rgba(255,107,53,.25)}
+.form-submit:hover{background:#e85d2a;transform:translateY(-1px)}
+.form-note{text-align:center;font-size:11px;color:var(--text3);margin-top:10px}
+.form-note a{color:var(--blue2)}
+
+/* ── BRANCHES ────────────────────────────── */
+.branches-bg{background:#fff;padding:64px 40px}
+.branches-inner{max-width:1100px;margin:0 auto}
+.map-stub{background:var(--bg2);border-radius:20px;height:280px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);font-size:48px;position:relative;overflow:hidden;margin-top:32px}
+.map-pins{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.map-label{font-size:13px;font-weight:600;color:var(--text3);margin-top:8px}
+
+/* ── FOOTER ──────────────────────────────── */
+.footer{background:#0a1628;color:#fff;padding:48px 40px 28px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-logo{margin-bottom:14px}
+.footer-logo-text{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;color:var(--blue);margin-top:6px}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.45);line-height:1.65;margin-top:8px}
+.footer-contact{margin-top:16px}
+.footer-phone{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}
+.footer-email{font-size:13px;color:rgba(255,255,255,.5)}
+.footer-col-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.footer-link{font-size:13px;color:rgba(255,255,255,.55);cursor:pointer;transition:color .15s;text-decoration:none}
+.footer-link:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.3)}
+
+/* ══════════════════════════════════════════
+   PRICES PAGE
+══════════════════════════════════════════ */
+.prices-hero{background:var(--bg2);padding:40px 40px 32px;border-bottom:1px solid var(--border)}
+.prices-inner{max-width:1100px;margin:0 auto}
+.breadcrumb{font-size:12.5px;color:var(--text3);margin-bottom:16px;display:flex;align-items:center;gap:6px}
+.breadcrumb a{color:var(--text2);cursor:pointer;text-decoration:none}
+.breadcrumb a:hover{color:var(--blue2)}
+.breadcrumb span{color:var(--text3)}
+.prices-header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:flex-start}
+.prices-title{font-family:'Unbounded',sans-serif;font-size:30px;font-weight:800;color:var(--text);line-height:1.2;margin-bottom:12px}
+.prices-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.price-chip{padding:7px 16px;border-radius:30px;font-size:12.5px;font-weight:600;border:1.5px solid var(--border);background:#fff;color:var(--text2);cursor:pointer;transition:all .15s;font-family:'Manrope',sans-serif}
+.price-chip:hover,.price-chip.active{border-color:var(--blue2);color:var(--blue2);background:var(--blue3)}
+.prices-img{width:100%;height:300px;object-fit:cover;border-radius:20px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:60px}
+
+.prices-body{padding:48px 40px}
+.prices-body-inner{max-width:1100px;margin:0 auto}
+.prices-cta-banner{background:linear-gradient(135deg,var(--blue3),#d0e8ff);border-radius:20px;padding:28px 32px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.prices-cta-banner::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(30,155,255,.12)}
+.pcta-text{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:800;color:var(--text);line-height:1.3;max-width:340px;position:relative;z-index:1}
+.pcta-btns{display:flex;gap:10px;flex-shrink:0;position:relative;z-index:1}
+
+.prices-section{margin-bottom:40px}
+.psec-title{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:6px}
+.psec-sub{font-size:13px;color:var(--text3);margin-bottom:20px}
+.price-table{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow2)}
+.pt-row{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid var(--border);transition:background .15s}
+.pt-row:last-child{border-bottom:none}
+.pt-row:hover{background:var(--bg2)}
+.pt-name{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.pt-badge{font-size:10px;font-weight:700;background:rgba(255,107,53,.1);color:var(--orange);border:1px solid rgba(255,107,53,.2);padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.pt-price{font-size:14px;font-weight:700;color:var(--blue2);white-space:nowrap}
+.pt-from{font-size:10px;font-weight:500;color:var(--text3);display:block;text-align:right}
+
+/* ══════════════════════════════════════════
+   AUTH MODAL
+══════════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,22,40,.55);backdrop-filter:blur(8px);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.auth-modal{background:#fff;border-radius:24px;width:100%;max-width:960px;overflow:hidden;transform:translateY(24px) scale(.97);transition:all .3s;box-shadow:0 32px 80px rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 1fr}
+.modal-overlay.open .auth-modal{transform:translateY(0) scale(1)}
+
+.auth-left{background:linear-gradient(160deg,#0a1628,#0d2550);padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth-left::before{content:'';position:absolute;top:-60px;right:-40px;width:260px;height:260px;border-radius:50%;background:rgba(30,155,255,.12)}
+.auth-left::after{content:'';position:absolute;bottom:-50px;left:-30px;width:200px;height:200px;border-radius:50%;background:rgba(30,155,255,.07)}
+.auth-left-logo{display:flex;align-items:center;gap:10px;position:relative;z-index:1;margin-bottom:auto}
+.auth-left-logotext{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;color:#fff}
+.auth-left-content{position:relative;z-index:1;margin-top:40px}
+.auth-left-title{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:12px}
+.auth-left-sub{font-size:13.5px;color:rgba(255,255,255,.55);line-height:1.7}
+.auth-left-bullets{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.auth-bullet{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.75)}
+.auth-bullet-icon{width:28px;height:28px;border-radius:8px;background:rgba(30,155,255,.2);border:1px solid rgba(30,155,255,.3);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+
+.auth-right{padding:48px 40px;display:flex;flex-direction:column}
+.auth-close{align-self:flex-end;background:var(--bg2);border:none;border-radius:10px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2);margin-bottom:24px;transition:all .15s;line-height:1}
+.auth-close:hover{background:var(--bg3);color:var(--text)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:14px;padding:4px;margin-bottom:28px}
+.auth-tab{padding:10px;border-radius:11px;font-size:13.5px;font-weight:700;text-align:center;cursor:pointer;color:var(--text2);transition:all .2s;border:none;background:transparent;font-family:'Manrope',sans-serif}
+.auth-tab.active{background:#fff;color:var(--text);box-shadow:var(--shadow2)}
+.auth-form-title{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:800;color:var(--text);margin-bottom:6px}
+.auth-form-sub{font-size:13px;color:var(--text3);margin-bottom:24px;line-height:1.6}
+.auth-input{padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;font-family:'Manrope',sans-serif;font-size:14px;color:var(--text);outline:none;width:100%;margin-bottom:12px;transition:border-color .15s;background:#fff}
+.auth-input:focus{border-color:var(--blue2)}
+.auth-input::placeholder{color:var(--text3)}
+.auth-submit{width:100%;padding:14px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;border:none;background:var(--blue2);color:#fff;font-family:'Manrope',sans-serif;margin-top:4px;transition:all .18s;box-shadow:0 4px 20px rgba(10,132,232,.25)}
+.auth-submit:hover{background:var(--blue2);filter:brightness(1.08);transform:translateY(-1px)}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0}
+.auth-div-line{flex:1;height:1px;background:var(--border)}
+.auth-div-text{font-size:11px;color:var(--text3);letter-spacing:1px;white-space:nowrap;text-transform:uppercase}
+.auth-note{text-align:center;font-size:11.5px;color:var(--text3);margin-top:12px}
+.auth-note a{color:var(--blue2);cursor:pointer;text-decoration:none}
+.auth-phone-row{display:flex;gap:8px;margin-bottom:12px}
+.phone-prefix{padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;font-family:'Manrope',sans-serif;font-size:14px;color:var(--text2);background:#fff;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.phone-input{flex:1;padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;font-family:'Manrope',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .15s}
+.phone-input:focus{border-color:var(--blue2)}
+
+/* ── MOBILE ───────────────────────────────── */
+@media(max-width:768px){
+  .nav{padding:0 16px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .cabinet-btn{display:none}
+
+  .hero{padding:40px 16px 48px}
+  .hero-inner{grid-template-columns:1fr;gap:28px}
+  .hero-title{font-size:26px}
+  .hero-sub{font-size:14px}
+  .hero-badge{left:0;bottom:12px;font-size:11px;padding:10px 14px}
+  .hero-stat-badge{right:0;top:10px;font-size:10px}
+  .hero-img{height:240px}
+
+  .section{padding:40px 16px}
+  .services-grid{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:12px}
+  
+  .biz-banner{grid-template-columns:1fr;padding:28px 20px;gap:20px}
+  .biz-img-wrap{display:none}
+  .biz-title{font-size:20px}
+
+  .process-bg{padding:40px 16px}
+  .steps-grid{grid-template-columns:1fr}
+
+  .trust-strip{padding:16px}
+  .trust-inner{grid-template-columns:1fr 1fr;gap:12px}
+
+  .reviews-grid{grid-template-columns:1fr}
+
+  .cta-section{padding:40px 16px}
+  .form-row{grid-template-columns:1fr}
+
+  .branches-bg{padding:40px 16px}
+
+  .footer{padding:40px 16px 24px}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+
+  /* prices mobile */
+  .prices-hero{padding:24px 16px 20px}
+  .prices-header{grid-template-columns:1fr}
+  .prices-title{font-size:22px}
+  .prices-body{padding:28px 16px}
+  .prices-cta-banner{flex-direction:column;align-items:flex-start;padding:22px 20px}
+  .pcta-btns{flex-wrap:wrap}
+  .pcta-text{font-size:15px}
+
+  /* auth modal mobile */
+  .modal-overlay{align-items:flex-end}
+  .auth-modal{grid-template-columns:1fr;border-radius:24px 24px 0 0;max-width:100%;max-height:92vh;overflow-y:auto}
+  .auth-left{display:none}
+  .auth-right{padding:28px 20px}
+  .auth-close{margin-bottom:16px}
+}
+@media(max-width:480px){
+  .hero-title{font-size:22px}
+  .prices-chips{gap:6px}
+  .price-chip{font-size:11.5px;padding:6px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav class="nav">
+  <a class="logo" onclick="goto('home')">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="36" rx="10" fill="#E8F4FF"/>
+      <path d="M18 7L29 14V28H7V14L18 7Z" fill="#0A84E8" opacity=".15"/>
+      <path d="M18 7L29 14V22H7V14L18 7Z" fill="#1E9BFF" opacity=".3"/>
+      <path d="M18 9L27 15V22H9V15L18 9Z" stroke="#0A84E8" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M6 14L18 7L30 14" stroke="#0A84E8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M7 28H29" stroke="#0A84E8" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="14" y="18" width="8" height="10" rx="2" fill="#0A84E8" opacity=".4"/>
+      <path d="M14 22H22" stroke="#0A84E8" stroke-width="1" opacity=".5"/>
+    </svg>
+    <span class="logo-text">ЧИСТОТА</span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="goto('home')">Главная</button>
+    <button class="nav-link" onclick="goto('prices')">Цены</button>
+    <button class="nav-link">Проекты</button>
+    <button class="nav-link">Отзывы</button>
+    <button class="nav-link">Контакты</button>
+  </div>
+  <div class="nav-right">
+    <button class="cabinet-btn" onclick="openAuth()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Личный кабинет
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav panel -->
+<div class="mob-nav-panel" id="mob-nav">
+  <button class="mob-nav-link" onclick="goto('home');closeMobMenu()">🏠 Главная</button>
+  <button class="mob-nav-link" onclick="goto('prices');closeMobMenu()">💰 Цены</button>
+  <button class="mob-nav-link" onclick="closeMobMenu()">📁 Проекты</button>
+  <button class="mob-nav-link" onclick="closeMobMenu()">💬 Отзывы</button>
+  <button class="mob-nav-link" onclick="closeMobMenu()">📍 Контакты</button>
+  <button class="mob-cabinet-btn" onclick="openAuth();closeMobMenu()">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Личный кабинет
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">⭐ Работаем с 2003 года</div>
+        <h1 class="hero-title">Клининг с<br><span>уникальным</span><br>подходом</h1>
+        <p class="hero-sub">От генеральной уборки до мойки фасадов. Комплексный клининг премиум-класса для дома и бизнеса.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="goto('prices')">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3h10l-1.5 8H4.5L3 3Z" stroke="#fff" stroke-width="1.4"/><circle cx="6" cy="13.5" r="1" fill="#fff"/><circle cx="10" cy="13.5" r="1" fill="#fff"/></svg>
+            Рассчитать стоимость
+          </button>
+          <button class="btn-secondary">Узнать подробнее</button>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80" alt="Профессиональный клининг" loading="eager">
+        <div class="hero-badge">
+          <div class="badge-icon">🏆</div>
+          <div>
+            <div>Лучший клининг-сервис</div>
+            <div class="badge-sub">Профи уборки</div>
+          </div>
+        </div>
+        <div class="hero-stat-badge">
+          <div class="stat-big">50K+</div>
+          <div style="font-size:11px;opacity:.85;margin-top:2px">Довольных клиентов</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave"></div>
+  </section>
+
+  <!-- SERVICES -->
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow">Услуги для физических лиц</div>
+        <div class="sec-title">Доступные решения<br>по уборке</div>
+        <p class="sec-sub" style="margin-top:8px">Мы можем настроить план уборки для вас, но регулярные услуги остаются самыми популярными.</p>
+      </div>
+      <button class="btn-secondary" style="flex-shrink:0" onclick="goto('prices')">Все цены →</button>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-img g1"><img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=480&q=80" alt="Генеральная уборка" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="svc-body">
+          <div class="svc-name">Генеральная уборка</div>
+          <div class="svc-desc">Комплексное очищение всех поверхностей и труднодоступных мест.</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+            <div class="svc-price"><span class="svc-price-from">от</span>&nbsp;5 000 ₽</div>
+            <button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="openAuth()">Заказать</button>
+          </div>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-img g2"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=480&q=80" alt="Послестроительная уборка" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="svc-body">
+          <div class="svc-name">Послестроительная уборка</div>
+          <div class="svc-desc">Удаление строительной пыли и загрязнений после ремонта.</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+            <div class="svc-price"><span class="svc-price-from">от</span>&nbsp;6 500 ₽</div>
+            <button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="openAuth()">Заказать</button>
+          </div>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-img g3"><img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=480&q=80" alt="Влажная уборка" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="svc-body">
+          <div class="svc-name">Влажная уборка</div>
+          <div class="svc-desc">Освежающая чистка с использованием специальных моющих средств.</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+            <div class="svc-price"><span class="svc-price-from">от</span>&nbsp;2 500 ₽</div>
+            <button class="btn-primary" style="padding:6px 14px;font-size:12px" onclick="openAuth()">Заказать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUSINESS BANNER -->
+  <div style="padding:0 40px;max-width:1180px;margin:0 auto 0">
+    <div class="biz-banner">
+      <div>
+        <div class="biz-eyebrow">Для бизнеса</div>
+        <div class="biz-title">Профессиональный<br>клининг для <span>бизнеса</span></div>
+        <p class="biz-sub">От офисов до торговых центров — поддерживаем чистоту и имидж вашей компании. Индивидуальный подход и гибкие условия сотрудничества.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-white" onclick="goto('prices')">Рассчитать стоимость</button>
+          <button class="btn-outline-white" onclick="openAuth()">Записаться</button>
+        </div>
+      </div>
+      <div class="biz-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=600&q=80" alt="Клининг для бизнеса" style="width:100%;height:220px;object-fit:cover;border-radius:16px;opacity:.9">
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="process-bg" style="margin-top:64px">
+    <div class="process-inner">
+      <div class="sec-eyebrow">Как мы работаем</div>
+      <div class="sec-title">Качество на каждом этапе</div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">🤝</div>
+          <div class="step-title">Консультация и оценка объекта</div>
+          <div class="step-desc">Первичный контакт с клиентом, детальное обсуждение требований, предварительный расчёт стоимости.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">📋</div>
+          <div class="step-title">Планирование и подготовка</div>
+          <div class="step-desc">Составление плана работ, подбор команды и оборудования, согласование графика с клиентом.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">✅</div>
+          <div class="step-title">Выполнение и контроль качества</div>
+          <div class="step-desc">Профессиональная уборка объекта, контроль качества в процессе работы, финальная проверка и сдача.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div class="trust-item"><div class="trust-icon">🔒</div><div><div class="trust-title">Защита покупателя</div><div class="trust-sub">100% возврат при проблемах</div></div></div>
+      <div class="trust-item"><div class="trust-icon">⚡</div><div><div class="trust-title">Моментальный выезд</div><div class="trust-sub">Приедем за 5 минут</div></div></div>
+      <div class="trust-item"><div class="trust-icon">✅</div><div><div class="trust-title">Верифицированные профи</div><div class="trust-sub">Каждый мастер проверен</div></div></div>
+      <div class="trust-item"><div class="trust-icon">💬</div><div><div class="trust-title">Поддержка 24/7</div><div class="trust-sub">Ответим за 5 минут</div></div></div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow">Отзывы</div>
+        <div class="sec-title">Что думают о нас клиенты?</div>
+        <p style="font-size:13px;color:var(--text3);margin-top:6px">★★★★☆ 4.4 / 5 · 3 841 отзыв · Более 50 тыс+ клиентов</p>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Как владелец небольшого кафе, я знаю, насколько важно поддерживать чистоту. Команда сделала превосходную работу! Гости заметили разницу, а я доволен их профессионализмом. Рекомендую!</p>
+        <div class="rev-author"><div class="rev-av" style="background:none;padding:0;overflow:hidden"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" style="width:100%;height:100%;object-fit:cover"></div><div><div class="rev-name">Родион Мельников</div><div class="rev-role">Владелец кафе</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Команда клинеров не только справляется с задачами на отлично, но и делает это без малейшего вмешательства в рабочий процесс. Офис всегда сверкает чистотой. Очень рад!</p>
+        <div class="rev-author"><div class="rev-av" style="background:none;padding:0;overflow:hidden"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=80&q=80" style="width:100%;height:100%;object-fit:cover"></div><div><div class="rev-name">Тимофей Ларионов</div><div class="rev-role">Генеральный директор</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Эта команда стала настоящим спасением! Они приходят вовремя, делают свою работу качественно и не мешают рабочему процессу. Благодаря их услугам могу сосредоточиться на работе.</p>
+        <div class="rev-author"><div class="rev-av" style="background:none;padding:0;overflow:hidden"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&q=80" style="width:100%;height:100%;object-fit:cover"></div><div><div class="rev-name">Вероника Зуева</div><div class="rev-role">Фрилансер</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA FORM -->
+  <div class="cta-section">
+    <div class="cta-inner">
+      <div class="sec-eyebrow" style="text-align:center">Онлайн-запись</div>
+      <div class="cta-title">Записаться на клининг</div>
+      <p class="cta-sub">Заполните форму и мы свяжемся с вами в ближайшее время</p>
+      <div class="cta-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Имя</label>
+            <input class="form-input" placeholder="Ваше имя">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Телефон</label>
+            <input class="form-input" placeholder="+7 999 000-00-00">
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Услуга</label>
+          <select class="form-input" style="cursor:pointer">
+            <option>Генеральная уборка</option>
+            <option>Послестроительная уборка</option>
+            <option>Влажная уборка</option>
+            <option>Мойка окон</option>
+            <option>Химчистка мебели</option>
+          </select>
+        </div>
+        <button class="form-submit">Продолжить →</button>
+        <p class="form-note">Нажимая на кнопку, вы даёте согласие на <a href="#">обработку персональных данных</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANCHES -->
+  <div class="branches-bg">
+    <div class="branches-inner">
+      <div class="sec-eyebrow">Где мы находимся</div>
+      <div class="sec-title">Наши филиалы</div>
+      <p class="sec-sub" style="margin-top:8px">Наши пять филиалов в Москве — часть крупной сети клининговых компаний. Наш учебный центр готовит лучших специалистов по уборке в России.</p>
+      <div class="map-stub" style="overflow:hidden;padding:0">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80" alt="Москва филиалы" style="width:100%;height:100%;object-fit:cover;opacity:.7">
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <div class="footer-logo-text">ЧИСТОТА</div>
+          </div>
+          <p class="footer-tagline">Безупречная чистота — визитная карточка вашего пространства</p>
+          <div class="footer-contact">
+            <div class="footer-phone">+7 495 123-45-67</div>
+            <div class="footer-email">mail@chistota.ru</div>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Навигация</div>
+          <div class="footer-links">
+            <a class="footer-link" onclick="goto('home')">Главная</a>
+            <a class="footer-link" onclick="goto('prices')">Цены</a>
+            <a class="footer-link">Проекты</a>
+            <a class="footer-link">Наши клиенты</a>
+            <a class="footer-link">Отзывы</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Сервисы</div>
+          <div class="footer-links">
+            <a class="footer-link">О компании</a>
+            <a class="footer-link">Блог</a>
+            <a class="footer-link">Партнёрская программа</a>
+            <a class="footer-link">Вакансии</a>
+            <a class="footer-link">FAQ</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>COPYRIGHT © 2024 ЧИСТОТА</span>
+        <div style="display:flex;gap:20px">
+          <a class="footer-link" style="font-size:12px">Условия использования</a>
+          <a class="footer-link" style="font-size:12px">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PRICES PAGE
+═══════════════════════════════════════════════════ -->
+<div id="page-prices" class="page">
+  <div class="prices-hero">
+    <div class="prices-inner">
+      <div class="breadcrumb">
+        <a onclick="goto('home')">Главная</a>
+        <span>/ Цены</span>
+      </div>
+      <div class="prices-header">
+        <div>
+          <div class="prices-title">Стоимость услуг<br>компании</div>
+          <div class="prices-chips">
+            <button class="price-chip active">Все услуги</button>
+            <button class="price-chip">Генеральная уборка</button>
+            <button class="price-chip">Мойка окон</button>
+            <button class="price-chip">Химчистка мебели</button>
+            <button class="price-chip">Уборка офисов</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:28px;border-radius:20px;height:240px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1100&q=80" alt="Стоимость услуг клининга" style="width:100%;height:100%;object-fit:cover">
+      </div>
+    </div>
+  </div>
+
+  <div class="prices-body">
+    <div class="prices-body-inner">
+      <!-- CTA banner -->
+      <div class="prices-cta-banner">
+        <div class="pcta-text">Вы можете рассчитать<br>стоимость прямо сейчас</div>
+        <div class="pcta-btns">
+          <button class="btn-primary" onclick="openAuth()">
+            Рассчитать стоимость
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="btn-secondary" onclick="openAuth()">Записаться</button>
+        </div>
+      </div>
+
+      <!-- Физические лица -->
+      <div class="prices-section">
+        <div class="psec-title">Для физических лиц</div>
+        <div class="psec-sub">Услуги уборки для квартир, домов и частных объектов</div>
+        <div class="price-table">
+          <div class="pt-row">
+            <div class="pt-name">Генеральная уборка <span class="pt-badge">Популярное</span></div>
+            <div class="pt-price"><span class="pt-from">от</span> 5 000 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Послестроительная уборка <span class="pt-badge">Популярное</span></div>
+            <div class="pt-price"><span class="pt-from">от</span> 6 500 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Влажная уборка</div>
+            <div class="pt-price"><span class="pt-from">от</span> 2 500 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Поддерживающая уборка</div>
+            <div class="pt-price"><span class="pt-from">от</span> 2 000 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Мойка фасадов</div>
+            <div class="pt-price"><span class="pt-from">от</span> 7 000 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Химчистка мебели / ковров</div>
+            <div class="pt-price"><span class="pt-from">от</span> 500 руб./м²</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Озонирование помещений</div>
+            <div class="pt-price"><span class="pt-from">от</span> 3 000 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Мойка окон</div>
+            <div class="pt-price"><span class="pt-from">от</span> 2 500 руб</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Бизнес -->
+      <div class="prices-section">
+        <div class="psec-title">Услуги для бизнеса</div>
+        <div class="psec-sub">Для офисов, торговых центров, складов и промышленных объектов</div>
+        <div class="price-table">
+          <div class="pt-row">
+            <div class="pt-name">Ежедневная уборка офисов</div>
+            <div class="pt-price"><span class="pt-from">от</span> 4 500 руб./смена</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Генеральная уборка офисных помещений</div>
+            <div class="pt-price"><span class="pt-from">от</span> 7 000 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Послестроительная уборка офисов</div>
+            <div class="pt-price"><span class="pt-from">от</span> 8 000 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Мойка окон и витрин в бизнес-центрах</div>
+            <div class="pt-price"><span class="pt-from">от</span> 5 000 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Химчистка офисной мебели</div>
+            <div class="pt-price"><span class="pt-from">от</span> 300 руб./шт</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Уборка складских помещений</div>
+            <div class="pt-price"><span class="pt-from">от</span> 15 000 руб</div>
+          </div>
+          <div class="pt-row">
+            <div class="pt-name">Дезинфекция и озонирование офисов</div>
+            <div class="pt-price"><span class="pt-from">от</span> 5 000 руб</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div style="background:var(--bg2);border-radius:20px;padding:32px;text-align:center;border:1px solid var(--border)">
+        <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:8px">Нужна индивидуальная оценка?</div>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:20px">Оставьте заявку — мы подберём оптимальное решение и рассчитаем точную стоимость.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" onclick="openAuth()">Оставить заявку</button>
+          <button class="btn-secondary" onclick="openAuth()">Личный кабинет</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (same) -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><div class="footer-logo-text">ЧИСТОТА</div></div>
+          <p class="footer-tagline">Безупречная чистота — визитная карточка вашего пространства</p>
+          <div class="footer-contact">
+            <div class="footer-phone">+7 495 123-45-67</div>
+            <div class="footer-email">mail@chistota.ru</div>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Навигация</div>
+          <div class="footer-links">
+            <a class="footer-link" onclick="goto('home')">Главная</a>
+            <a class="footer-link" onclick="goto('prices')">Цены</a>
+            <a class="footer-link">Проекты</a>
+            <a class="footer-link">Отзывы</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Сервисы</div>
+          <div class="footer-links">
+            <a class="footer-link">О компании</a>
+            <a class="footer-link">Вакансии</a>
+            <a class="footer-link">FAQ</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>COPYRIGHT © 2024 ЧИСТОТА</span>
+        <div style="display:flex;gap:20px">
+          <a class="footer-link" style="font-size:12px">Условия использования</a>
+          <a class="footer-link" style="font-size:12px">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     AUTH MODAL
+═══════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="auth-overlay" onclick="handleOverlayClick(event)">
+  <div class="auth-modal">
+    <!-- LEFT panel -->
+    <div class="auth-left" style="position:relative;overflow:hidden;padding:0">
+      <img src="https://images.unsplash.com/photo-1574244183810-5f9da167e38f?auto=format&fit=crop&w=700&q=80" alt="Клининг" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.35">
+      <div style="position:relative;z-index:1;padding:48px 40px;height:100%;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(10,22,40,.9),rgba(13,32,80,.85))">
+        <div class="auth-left-logo">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="rgba(30,155,255,.15)"/><path d="M18 9L27 15V22H9V15L18 9Z" stroke="rgba(255,255,255,.8)" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 14L18 7L30 14" stroke="rgba(255,255,255,.8)" stroke-width="1.8" stroke-linecap="round"/><rect x="14" y="18" width="8" height="6" rx="1.5" fill="rgba(255,255,255,.4)"/></svg>
+          <span class="auth-left-logotext">ЧИСТОТА</span>
+        </div>
+        <div class="auth-left-content">
+          <div class="auth-left-title">Добро пожаловать<br>в личный кабинет</div>
+          <p class="auth-left-sub">Управляйте заказами, отслеживайте историю уборок и получайте персональные предложения.</p>
+          <div class="auth-left-bullets">
+            <div class="auth-bullet"><div class="auth-bullet-icon">📅</div>Онлайн-запись в два клика</div>
+            <div class="auth-bullet"><div class="auth-bullet-icon">📦</div>История заказов и документы</div>
+            <div class="auth-bullet"><div class="auth-bullet-icon">💰</div>Персональные скидки</div>
+            <div class="auth-bullet"><div class="auth-bullet-icon">⭐</div>Рейтинг и отзывы</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT panel -->
+    <div class="auth-right">
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login',this)">Войти</button>
+        <button class="auth-tab" onclick="switchTab('register',this)">Регистрация</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="tab-login">
+        <div class="auth-form-title">Войти в аккаунт</div>
+        <p class="auth-form-sub">Введите свой email и пароль для входа в личный кабинет.</p>
+        <input class="auth-input" placeholder="Email" id="login-email" type="email">
+        <div style="position:relative;margin-bottom:12px">
+          <input class="auth-input" placeholder="Пароль" id="login-password" type="password" style="margin-bottom:0;padding-right:44px">
+          <button onclick="togglePass('login-password',this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text3);font-size:18px;line-height:1;padding:0">👁</button>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+          <a href="#" style="font-size:12px;color:var(--blue2);text-decoration:none">Забыли пароль?</a>
+        </div>
+        <button class="auth-submit" onclick="handleLogin()">Войти в кабинет</button>
+        <p class="auth-note">Нажимая кнопку, вы соглашаетесь с <a href="#">обработкой персональных данных</a></p>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="tab-register" style="display:none">
+        <div class="auth-form-title">Создать аккаунт</div>
+        <p class="auth-form-sub">Заполните данные — доступ к личному кабинету появится сразу после регистрации.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input class="auth-input" placeholder="Имя" id="reg-name" style="margin-bottom:0">
+          <input class="auth-input" placeholder="Фамилия" id="reg-surname" style="margin-bottom:0">
+        </div>
+        <div style="height:12px"></div>
+        <input class="auth-input" placeholder="Email" id="reg-email" type="email">
+        <div class="auth-phone-row">
+          <div class="phone-prefix">🇷🇺 +7</div>
+          <input class="phone-input" placeholder="999 999 99 99" id="reg-phone" type="tel">
+        </div>
+        <div style="position:relative;margin-bottom:12px">
+          <input class="auth-input" placeholder="Придумайте пароль" id="reg-password" type="password" style="margin-bottom:0;padding-right:44px">
+          <button onclick="togglePass('reg-password',this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text3);font-size:18px;line-height:1;padding:0">👁</button>
+        </div>
+        <button class="auth-submit" onclick="handleRegister()">Зарегистрироваться</button>
+        <p class="auth-note">Нажимая кнопку, вы соглашаетесь с <a href="#">условиями использования</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     CABINET PAGE
+═══════════════════════════════════════════════════ -->
+<div id="page-cabinet" class="page">
+  <!-- Cabinet Hero -->
+  <div style="background:linear-gradient(135deg,#0a1628,#0d2550);padding:36px 40px 0">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:36px">
+        <div style="display:flex;align-items:center;gap:18px">
+          <div id="cab-avatar" style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),#1a6dcf);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:22px;font-weight:800;color:#fff;flex-shrink:0;border:3px solid rgba(255,255,255,.15)">АА</div>
+          <div>
+            <div id="cab-name" style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:800;color:#fff">Алексей Антонов</div>
+            <div id="cab-email" style="font-size:13px;color:rgba(255,255,255,.5);margin-top:3px">user@example.com</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
+              <span style="background:rgba(30,155,255,.2);border:1px solid rgba(30,155,255,.35);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.5px">КЛИЕНТ</span>
+              <span style="font-size:11px;color:rgba(255,255,255,.4)">с 2024 года</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="handleLogout()" style="padding:10px 20px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.65);font-family:'Manrope',sans-serif;transition:all .18s" onmouseover="this.style.borderColor='rgba(255,255,255,.5)';this.style.color='#fff'" onmouseout="this.style.borderColor='rgba(255,255,255,.2)';this.style.color='rgba(255,255,255,.65)'">Выйти</button>
+      </div>
+
+      <!-- Tabs -->
+      <div style="display:flex;gap:4px">
+        <button class="cab-tab active" onclick="switchCabTab('orders',this)">📦 Заказы</button>
+        <button class="cab-tab" onclick="switchCabTab('profile',this)">👤 Профиль</button>
+        <button class="cab-tab" onclick="switchCabTab('bonuses',this)">💎 Бонусы</button>
+        <button class="cab-tab" onclick="switchCabTab('settings',this)">⚙️ Настройки</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg2);min-height:calc(100vh - 64px)">
+    <div style="max-width:1100px;margin:0 auto;padding:36px 40px">
+
+      <!-- ORDERS TAB -->
+      <div id="cabtab-orders">
+        <!-- Stats row -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px">
+          <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow2)">
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Всего заказов</div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:28px;font-weight:800;color:var(--text)">12</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow2)">
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Потрачено</div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:28px;font-weight:800;color:var(--text)">84 500 ₽</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow2)">
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Бонусов</div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:28px;font-weight:800;color:var(--blue2)">845 ₽</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow2)">
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Следующая уборка</div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:22px;font-weight:800;color:var(--orange)">15 мая</div>
+          </div>
+        </div>
+
+        <!-- New order CTA -->
+        <div style="background:linear-gradient(135deg,var(--blue3),#d0e8ff);border-radius:16px;padding:24px 28px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid rgba(30,155,255,.15)">
+          <div>
+            <div style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:4px">Хотите записаться на уборку?</div>
+            <div style="font-size:13px;color:var(--text2)">Выберите удобную дату и тип услуги — мастера прибудут вовремя</div>
+          </div>
+          <button class="btn-primary" style="flex-shrink:0">+ Новый заказ</button>
+        </div>
+
+        <!-- Orders list -->
+        <div style="font-family:'Unbounded',sans-serif;font-size:15px;font-weight:800;color:var(--text);margin-bottom:16px">История заказов</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+
+          <!-- Запланирован -->
+          <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow2);display:flex;align-items:center;gap:20px">
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                <span style="font-size:14px;font-weight:700;color:var(--text)">Влажная уборка</span>
+                <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(30,155,255,.1);color:var(--blue2);border:1px solid rgba(30,155,255,.2)">Запланирован</span>
+              </div>
+              <div style="font-size:12px;color:var(--text3)">ул. Ленина, 42, кв. 15</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px">2 500 ₽</div>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:2px">15 мая 2025</div>
+              <div style="font-size:11px;color:var(--text3)">#CH-2910</div>
+            </div>
+          </div>
+
+          <!-- Выполнен 1 -->
+          <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow2);display:flex;align-items:center;gap:20px">
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                <span style="font-size:14px;font-weight:700;color:var(--text)">Генеральная уборка</span>
+                <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(34,197,94,.1);color:#16a34a;border:1px solid rgba(34,197,94,.2)">Выполнен</span>
+              </div>
+              <div style="font-size:12px;color:var(--text3)">ул. Ленина, 42, кв. 15</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px">7 200 ₽</div>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:2px">28 апреля 2025</div>
+              <div style="font-size:11px;color:var(--text3)">#CH-2847</div>
+            </div>
+          </div>
+
+          <!-- Выполнен 2 -->
+          <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow2);display:flex;align-items:center;gap:20px">
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                <span style="font-size:14px;font-weight:700;color:var(--text)">Влажная уборка</span>
+                <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(34,197,94,.1);color:#16a34a;border:1px solid rgba(34,197,94,.2)">Выполнен</span>
+              </div>
+              <div style="font-size:12px;color:var(--text3)">ул. Ленина, 42, кв. 15</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px">2 500 ₽</div>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:2px">10 апреля 2025</div>
+              <div style="font-size:11px;color:var(--text3)">#CH-2791</div>
+            </div>
+          </div>
+
+          <!-- Выполнен 3 -->
+          <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow2);display:flex;align-items:center;gap:20px">
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                <span style="font-size:14px;font-weight:700;color:var(--text)">Послестроительная уборка</span>
+                <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(34,197,94,.1);color:#16a34a;border:1px solid rgba(34,197,94,.2)">Выполнен</span>
+              </div>
+              <div style="font-size:12px;color:var(--text3)">пр. Мира, 7</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px">8 800 ₽</div>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:2px">22 марта 2025</div>
+              <div style="font-size:11px;color:var(--text3)">#CH-2734</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div id="cabtab-profile" style="display:none">
+        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:var(--shadow2);max-width:560px">
+          <div style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:24px">Личные данные</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px">Имя</div>
+              <input id="prof-name" class="form-input" style="width:100%" value="Алексей">
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px">Фамилия</div>
+              <input id="prof-surname" class="form-input" style="width:100%" value="Антонов">
+            </div>
+          </div>
+          <div style="margin-bottom:12px">
+            <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px">Email</div>
+            <input id="prof-email" class="form-input" style="width:100%" value="antonov@mail.ru" type="email">
+          </div>
+          <div style="margin-bottom:24px">
+            <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px">Телефон</div>
+            <input id="prof-phone" class="form-input" style="width:100%" value="+7 999 123 45 67" type="tel">
+          </div>
+          <button class="btn-primary" onclick="saveProfile()">Сохранить изменения</button>
+        </div>
+      </div>
+
+      <!-- BONUSES TAB -->
+      <div id="cabtab-bonuses" style="display:none">
+        <div style="background:linear-gradient(135deg,#0a1628,#0d2550);border-radius:20px;padding:36px;color:#fff;margin-bottom:24px;position:relative;overflow:hidden">
+          <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(30,155,255,.1)"></div>
+          <div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:8px">Баланс бонусов</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:48px;font-weight:800;color:var(--blue);position:relative;z-index:1">845 ₽</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.5);margin-top:8px">1 бонус = 1 рубль. Можно списать до 30% от стоимости заказа.</div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow2)">
+          <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;color:var(--text);margin-bottom:16px">История начисления</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--text)">Кэшбэк за заказ #CH-2847</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:2px">28 апреля 2025</div>
+            </div>
+            <div style="font-size:15px;font-weight:700;color:#16a34a">+72 ₽</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--text)">Кэшбэк за заказ #CH-2791</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:2px">10 апреля 2025</div>
+            </div>
+            <div style="font-size:15px;font-weight:700;color:#16a34a">+25 ₽</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--text)">Кэшбэк за заказ #CH-2734</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:2px">22 марта 2025</div>
+            </div>
+            <div style="font-size:15px;font-weight:700;color:#16a34a">+88 ₽</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--text)">Приветственный бонус</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:2px">1 марта 2025</div>
+            </div>
+            <div style="font-size:15px;font-weight:700;color:#16a34a">+200 ₽</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="cabtab-settings" style="display:none">
+        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:var(--shadow2);max-width:560px">
+          <div style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:24px">Уведомления</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:14px;color:var(--text)">Напоминания о предстоящих уборках</span>
+            <label style="position:relative;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" checked style="opacity:0;width:0;height:0" id="notify-remind">
+              <span style="position:absolute;inset:0;background:var(--blue2);border-radius:12px;transition:all .2s" id="notify-remind-track"></span>
+              <span style="position:absolute;top:3px;left:23px;width:18px;height:18px;background:#fff;border-radius:50%;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.15)" id="notify-remind-thumb"></span>
+            </label>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:14px;color:var(--text)">Акции и персональные предложения</span>
+            <label style="position:relative;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" checked style="opacity:0;width:0;height:0" id="notify-promo">
+              <span style="position:absolute;inset:0;background:var(--blue2);border-radius:12px;transition:all .2s" id="notify-promo-track"></span>
+              <span style="position:absolute;top:3px;left:23px;width:18px;height:18px;background:#fff;border-radius:50%;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.15)" id="notify-promo-thumb"></span>
+            </label>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:14px;color:var(--text)">Изменение статуса заказа</span>
+            <label style="position:relative;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" checked style="opacity:0;width:0;height:0" id="notify-status">
+              <span style="position:absolute;inset:0;background:var(--blue2);border-radius:12px;transition:all .2s" id="notify-status-track"></span>
+              <span style="position:absolute;top:3px;left:23px;width:18px;height:18px;background:#fff;border-radius:50%;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.15)" id="notify-status-thumb"></span>
+            </label>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:14px;color:var(--text)">Email-рассылка</span>
+            <label style="position:relative;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" style="opacity:0;width:0;height:0" id="notify-email">
+              <span style="position:absolute;inset:0;background:var(--border);border-radius:12px;transition:all .2s" id="notify-email-track"></span>
+              <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.15)" id="notify-email-thumb"></span>
+            </label>
+          </div>
+          <div style="margin-top:28px">
+            <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;color:var(--text);margin-bottom:16px">Смена пароля</div>
+            <input class="form-input" type="password" placeholder="Текущий пароль" style="width:100%;margin-bottom:10px">
+            <input class="form-input" type="password" placeholder="Новый пароль" style="width:100%;margin-bottom:10px">
+            <input class="form-input" type="password" placeholder="Подтвердите новый пароль" style="width:100%;margin-bottom:16px">
+            <button class="btn-primary">Изменить пароль</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+.cab-tab{padding:10px 18px;border-radius:12px 12px 0 0;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.5);font-family:'Manrope',sans-serif;transition:all .18s;border-bottom:3px solid transparent}
+.cab-tab:hover{color:rgba(255,255,255,.8)}
+.cab-tab.active{color:#fff;border-bottom:3px solid var(--blue)}
+</style>
+
+<script>
+// ── PAGE ROUTING ──────────────────────────────────────────────────
+function goto(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  // update nav active
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  if(page==='home') document.querySelector('.nav-link:first-child')?.classList.add('active');
+  if(page==='prices') document.querySelectorAll('.nav-link')[1]?.classList.add('active');
+}
+
+// ── MOBILE MENU ───────────────────────────────────────────────────
+function toggleMobMenu(){
+  const panel=document.getElementById('mob-nav');
+  const btn=document.getElementById('hamburger');
+  const open=panel.classList.toggle('open');
+  btn.classList.toggle('open',open);
+}
+function closeMobMenu(){
+  document.getElementById('mob-nav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// ── AUTH MODAL ────────────────────────────────────────────────────
+function openAuth(){
+  document.getElementById('auth-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAuth(){
+  document.getElementById('auth-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleOverlayClick(e){
+  if(e.target===document.getElementById('auth-overlay')) closeAuth();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth();});
+
+function switchTab(tab, btn){
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-login').style.display = tab==='login'?'block':'none';
+  document.getElementById('tab-register').style.display = tab==='register'?'block':'none';
+}
+
+function togglePass(inputId, btn){
+  const inp = document.getElementById(inputId);
+  if(inp.type==='password'){inp.type='text';btn.textContent='🙈';}
+  else{inp.type='password';btn.textContent='👁';}
+}
+
+function handleLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-password').value.trim();
+  if(!email||!pass){alert('Пожалуйста, заполните все поля');return;}
+  if(pass.length<4){alert('Пароль слишком короткий');return;}
+  // Determine display name from email
+  const name = email.split('@')[0];
+  const displayName = name.charAt(0).toUpperCase()+name.slice(1);
+  loginSuccess(displayName, email);
+}
+
+function handleRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const surname=document.getElementById('reg-surname').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const pass=document.getElementById('reg-password').value.trim();
+  if(!name||!surname||!email||!pass){alert('Пожалуйста, заполните все поля');return;}
+  loginSuccess(name+' '+surname, email);
+}
+
+function loginSuccess(fullName, email){
+  // Update cabinet with user data
+  const parts=fullName.trim().split(' ');
+  const initials=(parts[0]?.[0]||'')+(parts[1]?.[0]||parts[0]?.[1]||'');
+  document.getElementById('cab-avatar').textContent=initials.toUpperCase();
+  document.getElementById('cab-name').textContent=fullName;
+  document.getElementById('cab-email').textContent=email;
+  // Update nav button
+  const cabBtn=document.querySelector('.cabinet-btn');
+  if(cabBtn){cabBtn.innerHTML=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>${parts[0]}`; cabBtn.onclick=()=>goto('cabinet');}
+  closeAuth();
+  goto('cabinet');
+}
+
+function handleLogout(){
+  const cabBtn=document.querySelector('.cabinet-btn');
+  if(cabBtn){cabBtn.innerHTML=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Личный кабинет`;cabBtn.onclick=openAuth;}
+  goto('home');
+}
+
+function switchCabTab(tab, btn){
+  document.querySelectorAll('.cab-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['orders','profile','bonuses','settings'].forEach(t=>{
+    const el=document.getElementById('cabtab-'+t);
+    if(el) el.style.display=t===tab?'block':'none';
+  });
+}
+
+function saveProfile(){
+  const name=document.getElementById('prof-name').value.trim();
+  const surname=document.getElementById('prof-surname').value.trim();
+  const email=document.getElementById('prof-email').value.trim();
+  if(name&&surname){
+    const fullName=name+' '+surname;
+    const initials=(name[0]||'')+(surname[0]||'');
+    document.getElementById('cab-avatar').textContent=initials.toUpperCase();
+    document.getElementById('cab-name').textContent=fullName;
+    const cabBtn=document.querySelector('.cabinet-btn');
+    if(cabBtn) cabBtn.innerHTML=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>${name}`;
+  }
+  if(email) document.getElementById('cab-email').textContent=email;
+  alert('✅ Данные успешно сохранены');
+}
+
+// Price page chips
+document.querySelectorAll('.price-chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    document.querySelectorAll('.price-chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
